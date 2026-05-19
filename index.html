@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài lab 13 - jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f9f9f9;
+        } 
+        .btn-group button {
+            padding: 8px 15px;
+            margin-right: 5px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        #content {
+             margin-top: 20px;
+            padding: 20px;
+            width: 300px;
+            background-color: #d1ecf1;
+            border: 2px solid #17a2b8;
+            border-radius: 4px;
+            color: #0c5460;
+        }
+        #content h4{
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Ẩn / Hiện nội dung bằng jQuery</h2>
+    <div id="content">
+        <h4>THÔNG BÁO</h4>
+        <p>Đây là nội dung được điều khiển bằng jQuery.</p>
+    </div>
+    <button id="hideBtn">ẩn</button>
+    <button id="showBtn">hiện</button>
+    <button id="toggleBtn">ẩn/hiện</button>
+    <p id="status"></p>
+    <script>
+        $(document).ready(function(){
+            $("#hideBtn").click(function(){
+                $("#content").hide();
+            });
+            $("#showBtn").click(function(){
+                $("#content").show();
+            });
+            $("#toggleBtn").click(function(){
+                $("#content").toggle();
+            });
+            $("#checkBtn").click(function(){
+                if($("#content").is(":visible")){
+                    $("#status").text("Nội dung đang HIỆN");
+                } else {
+                    $("#status").text("Nội dung đang ẨN");
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
